@@ -132,68 +132,6 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- 题头锁定：滚下去看选项时题干常驻，滚到下一题自动让位 ---------- */
-  /* 把吸顶导航的真实高度写进 CSS 变量，题干就停在导航下方而不是被盖住 */
-  function syncHoldTop() {
-    var hd = document.querySelector('header.top');
-    var px = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
-    document.documentElement.style.setProperty('--hold-top', Math.max(px, 0) + 'px');
-    return Math.max(px, 0);
-  }
-
-  var holdIO = null;
-  /* 给每个 .qhold 决定锁「题干+图」还是只锁「题干」，并挂哨兵判断是否已粘住。
-     题头比「屏幕可用高度的六成」还高就降级成只锁题干；题干自己就占满屏则索性不锁。 */
-  function applyHold(root) {
-    if (!root || !root.querySelectorAll) return;
-    var top = syncHoldTop();
-    var vh = window.innerHeight || 768;
-    var avail = Math.max(vh - top, 240);
-    var boxes = root.querySelectorAll('.qhold');
-    var sens = [];
-    Array.prototype.forEach.call(boxes, function (box) {
-      var stem = box.querySelector('.qhold-stem');
-      if (!stem) return;
-      var hAll = box.offsetHeight, hStem = stem.offsetHeight;
-      if (!hAll) return;                    /* 视图正被隐藏：保持现状，别把已算好的类擦掉 */
-      box.classList.remove('hold-all', 'hold-stem', 'stuck');
-      /* 带图的题：题干和图一起锁（用户要求）；整块放得下就整块锁，放不下至少锁题干 */
-      var hasFig = !!box.querySelector('.diagram-wrap, .paper-img');
-      var kW = hasFig ? 0.85 : 0.62, kS = hasFig ? 0.85 : 0.5;
-      var mode = hAll <= avail * kW ? 'hold-all' : (hStem <= avail * kS ? 'hold-stem' : '');
-      if (!mode) return;
-      box.classList.add(mode);
-      /* 1px 哨兵贴着题头上沿，它一离开视口就说明题头真的粘住了（用来点亮分隔线） */
-      var sen = box.previousElementSibling;
-      if (!sen || !sen.classList || !sen.classList.contains('hold-sentinel')) {
-        sen = document.createElement('i');
-        sen.className = 'hold-sentinel';
-        sen.setAttribute('aria-hidden', 'true');
-        box.parentNode.insertBefore(sen, box);
-      }
-      sen.__holdBox = box;
-      sens.push(sen);
-    });
-    if (!window.IntersectionObserver) return;
-    if (!sens.length) return;               /* 这次没有要观察的题头，保留原有观察器 */
-    if (holdIO) holdIO.disconnect();
-    holdIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var b = en.target.__holdBox;
-        if (b) b.classList.toggle('stuck', !en.isIntersecting);
-      });
-    }, { rootMargin: '-' + Math.max(top - 2, 0) + 'px 0px 0px 0px', threshold: 0 });
-    sens.forEach(function (s) { holdIO.observe(s); });
-  }
-
-  var holdTimer = null;
-  function reholdAll() {
-    if (holdTimer) clearTimeout(holdTimer);
-    holdTimer = setTimeout(function () { applyHold(document); }, 120);
-  }
-  window.addEventListener('resize', reholdAll);
-  window.addEventListener('orientationchange', reholdAll);
-
   /* ---------- 连线配对题（match） ---------- */
   function computeCorrectLinks(q) {
     var out = [];
@@ -314,8 +252,8 @@
   }
 
   function renderQuestionCard(q, tpl) {
-    var h = '<div class="qhold"><div class="qhold-stem"><div class="stem">' + q.stemHtml + '</div></div>' +
-      (q.diagramSvg ? '<div class="diagram-wrap">' + q.diagramSvg + '</div>' : '') + '</div>';
+    var h = '<div class="stem">' + q.stemHtml + '</div>';
+    if (q.diagramSvg) h += '<div class="diagram-wrap">' + q.diagramSvg + '</div>';
     if (q.type === 'choice') {
       var multi = Array.isArray(q.correctIndex);
       h += '<div class="opts">' + q.options.map(function (o, i) {
@@ -341,7 +279,6 @@
       '<div id="origImg" class="hidden"><img src="' + esc(tpl.image) + '" alt="原题" style="max-width:100%;margin-top:8px;border:1px solid var(--border);border-radius:10px"></div></p>';
     if (tpl.source) h += '<p class="small muted" style="margin-top:14px">来源：' + esc(tpl.source) + '</p>';
     $('#qcard').innerHTML = h;
-    applyHold($('#qcard'));
     var lk = $('#lnkOrig');
     if (lk) lk.addEventListener('click', function () { $('#origImg').classList.toggle('hidden'); });
 
@@ -827,6 +764,19 @@
     return m ? +m[1] : 999;
   }
 
+  /* 「优先没做过的」稳定分区：progress 里没有记录或 seen=0 都算没做过。
+     只换顺序、不删题——新题不够时用做过的题自然补足，不会凑不满题量。
+     组内顺序保持不变：调用方先 shuffle 过，就仍然是随机的；原题模式已按题号排好，组内仍按题号。 */
+  function preferUnseenFirst(list, progress, idOf) {
+    var fresh = [], old = [];
+    if (!idOf) idOf = function (x) { return x; };
+    (list || []).forEach(function (x) {
+      var st = progress[idOf(x)];
+      (st && st.seen ? old : fresh).push(x);
+    });
+    return fresh.concat(old);
+  }
+
   function genPaper() {
     /* 上一份限时卷还没交卷就再生成：先问清楚（否则限时卷会被静默作废） */
     if (paper && !paper.graded && paper.limitMinutes) {
@@ -838,6 +788,7 @@
     var size = Math.max(1, Math.min(60, +$('#ppSize').value || 10));
     var langMode = ($('#ppLang') && $('#ppLang').value) || 'orig';
     var origMode = !!($('#ppOriginal') && $('#ppOriginal').checked);
+    var preferNew = !!($('#ppPreferNew') && $('#ppPreferNew').checked);
     var scope = $('#ppScope').value, sub = $('#ppSubject').value, topic = $('#ppTopic').value;
     var all = Bank.all().filter(function (t) { return !sub || (t.subject || '') === sub; });
     if (origMode) all = all.filter(function (t) { return t.original; });   // 原题模式：只出已录入原题数值的真题
@@ -871,6 +822,7 @@
       /* 原题：每个模板固定一题，按原卷题号排序取前 effectiveSize 题，不抽数、不洗牌 */
       var tpls = ids.map(function (id) { return Bank.byId(id); }).filter(function (t) { return !!t; });
       tpls.sort(function (a, b) { return origNoOf(a) - origNoOf(b); });
+      if (preferNew) tpls = preferUnseenFirst(tpls, p, function (t) { return t.id; });
       for (var k = 0; k < tpls.length && picked.length < effectiveSize; k++) {
         Generator.preferLang = paperLangFor(tpls[k], langMode);
         var q = Generator.instantiate(tpls[k], null, { original: true });
@@ -880,6 +832,7 @@
       }
     } else {
       shuffle(ids);
+      if (preferNew) ids = preferUnseenFirst(ids, p);
       /* 第一遍：在错题题型间循环，抽不重复数值的变式，直到凑满 effectiveSize */
       var guard = 0;
       for (var i = 0; (i < effectiveSize * 3 || picked.length < effectiveSize) && guard < effectiveSize * 12 && picked.length < effectiveSize; i++, guard++) {
@@ -908,7 +861,7 @@
     var lim = paperLimitMinutesFor(picked);
     paper = {
       questions: picked, answers: {}, marks: {}, graded: false, createdAt: Date.now(),
-      id: 'P' + Date.now(), original: origMode,
+      id: 'P' + Date.now(), original: origMode, preferNew: preferNew,
       limitMinutes: lim.minutes, limitPlan: lim.plan, limitCustom: lim.custom,
       deadline: lim.minutes ? Date.now() + lim.minutes * 60000 : 0, timedOut: false
     };
@@ -921,7 +874,9 @@
   }
 
   function renderPaper() {
-    var h = '<div class="card"><div class="row"><h2 style="margin:0">卷子 · ' + paper.questions.length + ' 题' + (paper.original ? ' <span class="pill new">原题</span>' : '') + '</h2>' +
+    var h = '<div class="card"><div class="row"><h2 style="margin:0">卷子 · ' + paper.questions.length + ' 题' +
+      (paper.original ? ' <span class="pill new">原题</span>' : '') +
+      (paper.preferNew ? ' <span class="pill new">优先新题</span>' : '') + '</h2>' +
       (paper.limitMinutes ? '<span class="pill ' + (paper.timedOut && !paper.graded ? 'wrong' : 'new') + '">⏱ 限时 ' + paper.limitMinutes + ' 分钟' +
         (paper.limitCustom ? '·自定义' : '') + '</span>' : '') +
       '<span class="spacer"></span><span class="small muted">' + fmtDate(paper.createdAt) + ' 生成</span></div>';
@@ -941,16 +896,14 @@
     paper.questions.forEach(function (q, i) {
       var a = paper.answers[q.key];
       var marked = paper.marks[q.key];
-      h += '<div class="paper-q' + (marked ? ' marked' : '') + '" data-key="' + q.key + '">' +
-        '<div class="qhold"><div class="qhold-stem"><span class="no">' + (i + 1) + '.</span>' +
+      h += '<div class="paper-q' + (marked ? ' marked' : '') + '" data-key="' + q.key + '"><div><span class="no">' + (i + 1) + '.</span>' +
         q.stemHtml +
         (q.unit ? ' <span class="unit">（' + esc(q.unit) + '）</span>' : '') +
         '<span class="print-only"> ______________________</span>' +
         (paper.graded ? '' : '<button type="button" class="markbtn' + (marked ? ' on' : '') + '" data-q="' + q.key + '">' + (marked ? '🔖 已标记' : '🔖 标记') + '</button>') +
         '</div>' +
         (q.diagramSvg ? '<div class="diagram-wrap">' + q.diagramSvg + '</div>' : '') +
-        (q.tpl.image ? '<div class="paper-img"><img src="' + esc(q.tpl.image) + '" alt="原题图"></div>' : '') +
-        '</div>';
+        (q.tpl.image ? '<div class="paper-img"><img src="' + esc(q.tpl.image) + '" alt="原题图"></div>' : '');
       if (q.type === 'choice') {
         h += '<div class="opts" style="margin-top:8px">' + q.options.map(function (o, k) {
           var cls = 'opt';
@@ -983,7 +936,6 @@
     });
     h += '</div>';
     $('#paperArea').innerHTML = h;
-    applyHold($('#paperArea'));
 
     $$('#paperArea .opt').forEach(function (el) {
       el.addEventListener('click', function () {
@@ -1958,13 +1910,6 @@
       renderStart();
       toast('题库加载失败：' + e.message);
     });
-
-    /* 吸顶导航高度会随标签换行变化，盯着它随时刷新「题干停在多高」 */
-    syncHoldTop();
-    if (window.ResizeObserver) {
-      var hd = document.querySelector('header.top');
-      if (hd) new ResizeObserver(function () { syncHoldTop(); }).observe(hd);
-    }
 
     $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { switchView(b.dataset.view); }); });
 

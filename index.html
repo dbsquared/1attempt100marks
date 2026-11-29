@@ -128,6 +128,9 @@
         <label class="small" title="勾选后直接出原卷的那道题（固定原题数值、不换数），不再做变式。仅已录入原题数值的真题卷支持（ICAS 2021 / 2022）。" style="cursor:pointer">
           <input type="checkbox" id="ppOriginal" style="width:auto;margin:0 5px 0 0;vertical-align:middle">原题
         </label>
+        <label class="small" title="勾选后优先从没练过的题型里出题；新题不够时用做过的题补足题量。可与范围、来源、原题模式同时使用。" style="cursor:pointer">
+          <input type="checkbox" id="ppPreferNew" style="width:auto;margin:0 5px 0 0;vertical-align:middle">优先没做过的
+        </label>
       </div>
       <div class="row" style="margin-top:10px">
         <label class="small" style="cursor:pointer" title="整卷限时：倒计时固定在屏幕底部，上下滚动不影响显示；剩余不足 10% 会温和提醒，时间到自动停止作答并提示交卷。">
@@ -324,7 +327,7 @@
 <script src="assets/js/papers.js?v=1"></script>
 <script src="assets/js/store.js?v=32"></script>
 <script src="assets/js/srs.js?v=30"></script>
-<script src="assets/js/app.js?v=47"></script>
+<script src="assets/js/app.js?v=48"></script>
 
 <!-- 页脚版本徽标：自动读取 app.js 的 ?v= 参数，方便确认浏览器实际运行的代码版本 -->
 <div id="verBadge" style="position:fixed;right:10px;bottom:8px;font-size:11px;color:#b9bec7;pointer-events:none;z-index:9"></div>

@@ -1046,7 +1046,9 @@
       var res = Grader.grade(q, input);
       paper.answers[q.key] = { picked: a ? a.picked : null, raw: a ? a.raw : '', links: a ? a.links : [], ok: res.ok, given: res.given, expected: res.expected };
       SRS.record(q.tplId, res.ok, { given: res.given, expected: res.expected, stem: q.stemText, vars: q.vars, lang: q.lang });
-      Store.pushHistory({ ts: Date.now(), tid: q.tplId, ok: res.ok, given: res.given, expected: res.expected, stem: q.stemText, topic: q.tpl.topic || '', mode: 'paper' });
+      Store.pushHistory({ ts: Date.now(), tid: q.tplId, ok: res.ok, given: res.given, expected: res.expected,
+        stem: q.stemText, stemHtml: q.stemHtml || '', vars: q.vars || null, lang: q.lang || '',
+        topic: q.tpl.topic || '', mode: 'paper' });
     });
     paper.graded = true;
     paper.timedOut = false;
@@ -1567,6 +1569,7 @@
       sid: c.sid, dev: c.devId, ts: Date.now(), full: !!full,
       from: Store.lastSync(),
       progress: Store.progress(), wrong: Store.wrongAll(),
+      history: Store.history(),
       name: c.name || ''
     });
   }

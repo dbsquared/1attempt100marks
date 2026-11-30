@@ -108,6 +108,25 @@
     return r;
   }
 
+  /* ---------- 逐题作答历史（仅全量码携带，避免增量码变长） ----------
+   * 每项：[秒级ts, 模板id, 对错(1/0), 考生答案, 正确答案, 语言, vars, 模式]
+   * vars 足够让后台重新实例化原题（题干/配图/中英解析），不必把整段 HTML 塞进同步码。 */
+  function packHistory(h, full) {
+    if (!full || !h || !h.length) return undefined;
+    return h.slice(-200).map(function (x) {
+      return [
+        Math.floor((x.ts || Date.now()) / 1000),
+        x.tid || x.id || '',
+        x.ok ? 1 : 0,
+        x.given == null ? '' : String(x.given),
+        x.expected == null ? '' : String(x.expected),
+        x.lang || '',
+        x.vars || null,
+        x.mode || ''
+      ];
+    });
+  }
+
   /* ---------- 同步码 ---------- */
   function makeCode(o) {
     var payload = {
@@ -121,7 +140,8 @@
       w: packWrong(o.wrong, o.from, o.full).map(function (a) {
         // 已清零的错题也要带墓碑，否则别的设备不会删
         return a;
-      })
+      }),
+      h: packHistory(o.history, o.full)
     };
     // 追加"已清零"墓碑：本地错题本里没有、但 from 之后被清掉的，无法追溯，忽略
     return PREFIX + JSON.stringify(payload);

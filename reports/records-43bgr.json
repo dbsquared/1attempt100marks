@@ -14,6 +14,19 @@
       "report": "paper-43bgr-20261124.html",
       "wrongReport": "wrong-report-43bgr-20261124.html",
       "source": "[1a1m-sync] 43bgr 试卷"
+    },
+    {
+      "id": "20261130-1",
+      "date": "2026-11-30",
+      "time": "16:32",
+      "paper": "Y2 数学英文卷",
+      "total": 12,
+      "correct": 7,
+      "rawCorrect": 7,
+      "note": "12 题答对 7 题；5 道错题完整还原，7 道答对题里 4 道变量未随同步码携带且邮件题干截断，只列片段不猜数值。按 ts 最大且答题数最多的 05:32 试卷快照判卷。",
+      "report": "paper-43bgr-20261130.html",
+      "wrongReport": "wrong-report-43bgr-20261130.html",
+      "source": "[1a1m-sync] 43bgr 试卷"
     }
   ]
 }

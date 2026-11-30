@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "sid": "43bgr",
+  "name": "丘小团",
+  "date": "2026-11-30",
+  "time": "16:32",
+  "paper": "Y2 数学英文卷",
+  "total": 12,
+  "rawOk": 7,
+  "finalOk": 7,
+  "note": "机器判分 7/12；5 道错题见讲评。7 道答对题里 4 道变量未随同步码携带、且邮件题干被截断，只列片段不猜数值；其余 3 道由题干反推变量。",
+  "rulingText": "本次无人工裁定",
+  "excluded": [],
+  "excludedWhy": "本次没有人工裁定排除的题。",
+  "legend": [
+    { "cls": "lg-ok", "text": "✓ 答对" },
+    { "cls": "lg-bad", "text": "✗ 答错" }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "id": "y2wq-03",
+      "unrestored": true,
+      "stemText": "Charles had $37. He bought a storybook for $13 and a pen. If the storybook cost ",
+      "given": "（答对，原汇报未列出具体作答）",
+      "expected": "",
+      "verdict": "对",
+      "title": "买故事书和笔",
+      "note": "变量 d 未随同步码携带，邮件题干在「If the storybook cost 」处截断；按原汇报片段记录，不还原原题数值。"
+    },
+    {
+      "no": 2,
+      "id": "y2wq-33",
+      "vars": { "d1": 16, "d2": 15, "wd": 2, "off": 30, "rem": 2, "wn": "Monday", "wnZh": "星期一", "wd2": 4, "wn2": "Wednesday", "wn2Zh": "星期三" },
+      "stemText": "The 16th of March fell on a Monday. On which day of the week was the 15th of April in that same year?",
+      "given": "Monday",
+      "expected": "Wednesday",
+      "verdict": "错",
+      "title": "星期推算",
+      "coach": {
+        "topic": "日历 · 周期",
+        "title": "星期几的推算",
+        "tips": [
+          "先问孩子：「从 3 月 16 日到 4 月 15 日，中间隔了多少天？」——(31−16) + 15 = 30 天。",
+          "关键点：30 ÷ 7 余 <b>2</b>，从星期一往后推 2 天，是 <b>Wednesday（星期三）</b>。",
+          "容易踩的坑：孩子答 Monday，多半是只看到起点是 Monday，没把间隔的 2 天加上去。强调<b>算间隔，再按余数推移</b>。"
+        ]
+      }
+    },
+    {
+      "no": 3,
+      "id": "y2wq-30",
+      "unrestored": true,
+      "stemText": "Find the missing number in the number puzzle below.",
+      "given": "（答对，原汇报未列出具体作答）",
+      "expected": "",
+      "verdict": "对",
+      "title": "三角形数字谜",
+      "note": "答对题的变量未随同步码携带，邮件只有题干一句话；按片段记录，不还原原题数值。"
+    },
+    {
+      "no": 4,
+      "id": "y2wq-16",
+      "unrestored": true,
+      "stemText": "Mike drew four squares with the same centre. The side length of the smallest squ",
+      "given": "（答对，原汇报未列出具体作答）",
+      "expected": "",
+      "verdict": "对",
+      "title": "同心正方形",
+      "note": "最小边长 s 未随同步码携带，邮件题干在「smallest squ」处截断；按片段记录，不还原原题数值。"
+    },
+    {
+      "no": 5,
+      "id": "y2wq-12",
+      "unrestored": true,
+      "stemText": "Look at the scale. What is the mass of the brick?",
+      "given": "（答对，原汇报未列出具体作答）",
+      "expected": "",
+      "verdict": "对",
+      "title": "看秤读数",
+      "note": "秤上读数 m 未随同步码携带，邮件只有题干一句话；按片段记录，不还原原题数值。"
+    },
+    {
+      "no": 6,
+      "id": "y2wq-37",
+      "vars": { "m": 2, "lo": 51, "hi": 69, "ans": 59 },
+      "stemText": "When n is divided by 5, the remainder is 4. When n is divided by 3, the remainde",
+      "given": "（未作答）",
+      "expected": "59",
+      "verdict": "错",
+      "title": "同余问题",
+      "coach": {
+        "topic": "数论 · 同余",
+        "title": "除以 5 / 3 / 2 都差 1",
+        "tips": [
+          "先问孩子：「三个余数都比除数少 1，说明 n 加 1 之后有什么特点？」——n+1 同时能被 5、3、2 整除。",
+          "关键点：5、3、2 的最小公倍数是 30，所以 n+1 是 30 的倍数；在 51 到 69 之间只有 <b>60</b>，因此 n = 60 − 1 = <b>59</b>。",
+          "容易踩的坑：只满足其中一个或两个余数就停手；要同时满足三个，必须找公倍数。"
+        ]
+      }
+    },
+    {
+      "no": 7,
+      "id": "y2wq-20",
+      "vars": { "N": 19, "r": 11 },
+      "stemText": "The farmer has 19 chickens and rabbits. He counted that there are 60 legs altoge",
+      "given": "（答对，原汇报未列出具体作答）",
+      "expected": "11",
+      "verdict": "对",
+      "title": "鸡兔同笼",
+      "note": "变量由邮件题干反推：19 只、60 条腿 ⇒ 兔 11 只。"
+    },
+    {
+      "no": 8,
+      "id": "y2wq-15",
+      "vars": { "f": 3, "day": 6, "item": "gold coins", "G": 63 },
+      "stemText": "Pirate Pete had 63 gold coins in his treasure chest. One day he took out 3 gold ",
+      "given": "（未作答）",
+      "expected": "6",
+      "verdict": "错",
+      "title": "每天多取一点",
+      "coach": {
+        "topic": "数列 · 累加",
+        "title": "第几天取完金币",
+        "tips": [
+          "先问孩子：「第一天取几枚？第二天呢？」——3、6、9……每天比前一天多 3 枚。",
+          "关键点：把每天取的数加起来：3+6+9+12+15+18 = <b>63</b>，正好取完，所以是第 <b>6</b> 天。",
+          "容易踩的坑：把「每天多取 3」误当成「每天取 3」；这是累加，不是乘法。"
+        ]
+      }
+    },
+    {
+      "no": 9,
+      "id": "y2wq-07",
+      "vars": { "S": 640, "A": 268 },
+      "stemText": "The total length of Pole A and Pole B is 640 cm. If Pole A is 268 cm long, how m",
+      "given": "（答对，原汇报未列出具体作答）",
+      "expected": "104",
+      "verdict": "对",
+      "title": "两根杆子相差多少",
+      "note": "变量由邮件题干反推：总长 640、A 长 268 ⇒ B 长 372，相差 104 cm。"
+    },
+    {
+      "no": 10,
+      "id": "y2wq-10",
+      "vars": { "A": 207, "d": 42 },
+      "stemText": "String A is 207 cm long. String B is 42 cm shorter than String A. Find the total",
+      "given": "（答对，原汇报未列出具体作答）",
+      "expected": "372",
+      "verdict": "对",
+      "title": "两根绳子求总长",
+      "note": "变量由邮件题干反推：A 207 cm、B 比 A 短 42 cm ⇒ 总长 207 + 165 = 372 cm。"
+    },
+    {
+      "no": 11,
+      "id": "y2wq-36",
+      "vars": { "k": 4, "a1": 72, "a2": 55, "a3": 70, "b1": 68, "b2": 47, "b3": 58, "c1": 52, "c2": 27, "ans": 34, "o1": 36, "o2": 33, "o3": 31 },
+      "stemText": "Find the missing number.",
+      "given": "None of the above",
+      "expected": "34",
+      "verdict": "错",
+      "title": "数字方阵找规律",
+      "coach": {
+        "topic": "规律 · 方阵",
+        "title": "每列相邻两行的差递增",
+        "tips": [
+          "先问孩子：「从上往下看每一列，两次减掉的数有什么关系？」——第二次比第一次多减 3×k。",
+          "关键点：k=4，第三列先减 12、再减 24，所以缺的数是 70 − 12 − 24 = <b>34</b>。",
+          "容易踩的坑：孩子选了「None of the above」——先让他把所有列都算一遍，确认 34 在不在选项里。"
+        ]
+      }
+    },
+    {
+      "no": 12,
+      "id": "y2wq-06",
+      "vars": { "B": 430, "T": 710 },
+      "stemText": "The mass of the bunch of bananas is 430 g. The bananas and a mango are put on th",
+      "given": "270",
+      "expected": "280",
+      "verdict": "错",
+      "title": "秤上求水果质量",
+      "coach": {
+        "topic": "测量 · 质量差",
+        "title": "芒果有多重",
+        "tips": [
+          "先问孩子：「秤上一共多少克？香蕉本身多少克？」——总共 710 g，香蕉 430 g。",
+          "关键点：芒果 = 710 − 430 = <b>280</b> 克。",
+          "容易踩的坑：孩子算成 270，多半是看错秤的刻度或减法借位出错。让他把 430 + 280 验算回 710。"
+        ]
+      }
+    }
+  ]
+}

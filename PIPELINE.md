@@ -41,6 +41,7 @@ tools/test-sync.js        多设备同步自检（增量码解析 / 幂等 / 冲
 tools/test-profiles.js    多学生档案自检（命名空间隔离 / 按 sid 路由 / 导入导出 / 旧数据迁移）
 tools/test-papers.js      试卷限时自检：元数据完整性 + 与题库对应 + 折算算法
 tools/test-papertimer.js  倒计时链路自检（假 DOM + 假时钟 跑 app.js 真函数）
+tools/test-prefernew.js   组卷「优先没做过的」抽题顺序自检（假 DOM 跑 app.js 真函数）
 tools/merge-bank.js       把 data/imports/*.json 合并进主题库
 ```
 
@@ -476,6 +477,11 @@ node tools/_preview_original.js --set=icas21y2m --inline
   错题卷走试卷引擎，交卷**计入统计**（`SRS.record`）。
 - 多设备同步：`instances` 是设备端额外历史，同步码只传 `{id,need,times,lastTs}` 摘要；
   合并时 `Store.preserveWrongInstances` 把本机已记录的原题历史按 id 带回来，避免被云端摘要覆盖丢失。
+- 组卷面板「**优先没做过的**」（`#ppPreferNew`，默认关）：`genPaper()` 在范围/来源筛完后调
+  `preferUnseenFirst()` 做**稳定分区**——`progress[id].seen` 为 0 或无记录的题型排前面，做过的排后面；
+  组内顺序不动（随机模式先前已 `shuffle`，原题模式仍按原卷题号），所以新题不够时会自然用做过的题补足，
+  **不会减少题量**。范围里的「没练过的」是**硬筛**，本选项是**软优先**，两者可叠加。
+  卷头显示「优先新题」标记；自检 `test-prefernew.js`。
 
 ## 4.9 试卷限时属性（每导入一份新试卷都要走一遍）
 
@@ -597,6 +603,7 @@ node tools/test-original.js                   # 「原题模式」数值自检�
 node tools/test-bankui.js                     # 「题库管理」界面的渲染自检（改了 app.js 的题卡渲染就要跑）
 node tools/test-papers.js                     # 试卷限时：元数据 + 认卷 + 折算算法（加/改试卷必跑）
 node tools/test-papertimer.js                 # 倒计时链路：10% 提醒 / 到点锁定 / 刷新续答 / 组卷折算
+node tools/test-prefernew.js                  # 组卷「优先没做过的」：先出 unseen 题、不足时补足、原题模式也生效
 node tools/test-options.js                    # 选项层硬错（字面重复 / 答案与干扰项等值）
 node tools/test-logic.js                      # 逻辑体检：图不泄题 / SVG 无 NaN / 选项自洽
 node tools/test-srs.js && node tools/test-sync.js && node tools/test-profiles.js

@@ -91,7 +91,7 @@
     var st = Store.settings();
     var list = SRS.buildSession({ mode: mode, topic: topic });
     if (!list.length) { toast(mode === 'wrong' ? '错题本是空的，先去练一轮吧' : '题库里没有可用题目'); return; }
-    session = { mode: mode, topic: topic, queue: list, idx: 0, results: [], sigCount: {}, startedAt: Date.now() };
+    session = { mode: mode, topic: topic, queue: list, idx: 0, results: [], sigCount: {}, startedAt: Date.now(), runId: newRunId('R') };
     locked = false;
     $('#pStart').classList.add('hidden');
     $('#pResult').classList.add('hidden');
@@ -339,7 +339,8 @@
     });
     session.results.push({
       tid: tpl.id, sig: curQ.sig, ok: res.ok, given: res.given, expected: res.expected,
-      stem: curQ.stemText, stemHtml: curQ.stemHtml, solution: curQ.solutionHtml, type: curQ.type
+      stem: curQ.stemText, stemHtml: curQ.stemHtml, solution: curQ.solutionHtml, type: curQ.type,
+      pickedIndex: curQ.type === 'choice' ? (Array.isArray(curChoice) ? curChoice.slice() : curChoice) : null
     });
     // 错题当场换数重练
     if (!res.ok && Store.settings().retryInSession) {
@@ -376,6 +377,7 @@
   }
 
   function finishSession() {
+    if (!session) return;                      // 已结束的轮次不能再次结束
     $('#pQuiz').classList.add('hidden');
     $('#pResult').classList.remove('hidden');
     var rs = session.results;
@@ -395,7 +397,9 @@
         '</div>';
     }).join('') || '<p class="muted">本轮没有作答记录。</p>';
     lastResults = rs;
-    autoMailReport('练习', roundSummaryText(rs));
+    /* 一道都没答就退出：只给学生看结果页，不发空汇报
+       （旧版会发一封「本轮答卷汇总」为空、只有旧进度快照的邮件） */
+    if (rs.length) autoMailReport('练习', roundSummaryText(rs), session.runId);
     session = null;
   }
 
@@ -610,7 +614,7 @@
     var area = $('#paperArea');
     if (area) area.classList.remove('paper-locked');
     var b = $('#btnSubmitPaper');
-    if (b) { b.classList.remove('primary'); b.textContent = '交卷判分'; }
+    if (b) { b.classList.remove('primary'); b.disabled = false; b.textContent = '交卷判分'; }
   }
   function showTimeUpDialog() {
     var m = $('#timeUpMask');
@@ -997,7 +1001,7 @@
     if (Store.currentHasRealName()) return;
     var cur = Store.current();
     var curName = cur.name || '未命名';
-    if (confirm('提示：当前学生还没有填写真实姓名（显示「' + curName + '」）。\n\n点「确定」先填姓名，点「取消」直接交卷。')) {
+    if (confirm('提示：当前学生还没有填写真实姓名（显示「' + curName + '」）。\n\n点「确定」先填姓名，点「取消」跳过（后面仍会再确认一次交卷）。')) {
       var n = prompt('请输入学生姓名', '');
       if (n && n.trim()) {
         Store.renameProfile(cur.id, n.trim());
@@ -1007,39 +1011,65 @@
     }
   }
 
+  /* 一题是否算「已作答」——和 grader 的入参口径一致 */
+  function paperAnswerDone(q, a) {
+    if (q.type === 'choice') return !!(a && a.picked !== null && a.picked !== undefined);
+    if (q.type === 'match') return !!(a && a.links && a.links.length);
+    return !!(a && a.raw !== undefined && String(a.raw).trim() !== '');
+  }
+  function shortNums(list) {
+    var s = list.slice(0, 20).join('、');
+    return list.length > 20 ? s + '…（共 ' + list.length + ' 题）' : s;
+  }
+  /* 交卷前统一确认：未作答和标记题一次说清，别让学生稀里糊涂交了 */
+  function paperConfirmText(p) {
+    var qs = p.questions || [], answers = p.answers || {};
+    var unanswered = [], marked = [];
+    qs.forEach(function (q, i) {
+      if (!paperAnswerDone(q, answers[q.key])) unanswered.push(i + 1);
+      if (p.marks && p.marks[q.key]) marked.push(i + 1);
+    });
+    var msg = '本卷共 ' + qs.length + ' 题，已作答 ' + (qs.length - unanswered.length) + ' 题';
+    msg += unanswered.length ? '，还有 ' + unanswered.length + ' 题没作答（第 ' + shortNums(unanswered) + ' 题）。' : '，全部作答完毕。';
+    if (marked.length) msg += '\n你标记了 ' + marked.length + ' 题（第 ' + shortNums(marked) + ' 题），可以先回去检查。';
+    msg += '\n\n交卷后答案不能再改，确定交卷吗？\n（点「取消」返回检查）';
+    return msg;
+  }
+
   function submitPaper(opts) {
     opts = opts || {};
-    if (!paper || paper.graded) return;
-    /* 时间到之后的交卷：姓名/标记题的确认都跳过 —— 反正已经不能再改了，别再折腾学生 */
-    if (!opts.fromTimeout) ensureStudentName();
-    // 有被标记的题目时，先提示并允许跳回查看，避免漏做
-    var markedKeys = Object.keys(paper.marks || {}).filter(function (k) { return paper.marks[k]; });
-    if (markedKeys.length && !opts.fromTimeout) {
-      var idxByKey = {};
-      paper.questions.forEach(function (q, i) { idxByKey[q.key] = i + 1; });
-      var nums = markedKeys.map(function (k) { return idxByKey[k]; }).sort(function (a, b) { return a - b; });
-      var unanswered = paper.questions.filter(function (q) {
-        if (!paper.marks[q.key]) return false;
-        var a = paper.answers[q.key];
-        if (q.type === 'choice') return !(a && a.picked !== null && a.picked !== undefined);
-        if (q.type === 'match') return !(a && a.links && a.links.length);
-        return !(a && a.raw !== undefined && String(a.raw).trim() !== '');
-      }).map(function (q) { return idxByKey[q.key]; }).sort(function (a, b) { return a - b; });
-      var msg = '你标记了 ' + markedKeys.length + ' 道题（第 ' + nums.join('、') + ' 题）';
-      if (unanswered.length) msg += '，其中 ' + unanswered.length + ' 道还没作答（第 ' + unanswered.join('、') + ' 题）';
-      msg += '。\n\n确定交卷吗？\n（点「取消」可跳转到第一道标记题先查看）';
-      if (!confirm(msg)) {
-        var firstIdx = Math.min.apply(null, markedKeys.map(function (k) { return idxByKey[k] - 1; }));
-        var firstQ = paper.questions[firstIdx];
-        var elq = document.querySelector('.paper-q[data-key="' + firstQ.key + '"]');
-        if (elq) {
-          elq.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          elq.classList.add('flash');
-          setTimeout(function () { elq.classList.remove('flash'); }, 1200);
+    if (!paper || paper.graded || paper.submitting) return;
+    /* 同一份卷子已在另一个标签页交过：直接拦住，避免重复判分 / 重复发信 */
+    if (wasMailed(paper.id)) {
+      paper.graded = true;
+      stopPaperTimer();
+      unlockPaperUI();
+      var bb = $('#btnSubmitPaper'); if (bb) { bb.disabled = true; bb.textContent = '已交卷'; }
+      toast('这份卷子已在另一个窗口交过，不能重复交卷');
+      return;
+    }
+    /* 时间到弹层本身就是确认，不再二次询问；其余入口一律先确认。
+       ★ 确认通过后才置 submitting —— 取消时不能把交卷按钮永久锁死。 */
+    if (!opts.fromTimeout) {
+      ensureStudentName();
+      if (!confirm(paperConfirmText(paper))) {
+        var markedKeys = Object.keys(paper.marks || {}).filter(function (k) { return paper.marks[k]; });
+        if (markedKeys.length) {
+          var idxByKey = {};
+          paper.questions.forEach(function (q, i) { idxByKey[q.key] = i; });
+          var firstIdx = Math.min.apply(null, markedKeys.map(function (k) { return idxByKey[k]; }));
+          var firstQ = paper.questions[firstIdx];
+          var elq = document.querySelector('.paper-q[data-key="' + firstQ.key + '"]');
+          if (elq) {
+            elq.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            elq.classList.add('flash');
+            setTimeout(function () { elq.classList.remove('flash'); }, 1200);
+          }
         }
-        return; // 不交卷，先去查看标记题
+        return; // 不交卷，回去检查
       }
     }
+    paper.submitting = true;
     paper.questions.forEach(function (q) {
       var a = paper.answers[q.key];
       var input = q.type === 'match' ? (a ? a.links : []) : (q.type === 'choice' ? (a ? a.picked : null) : (a ? a.raw : ''));
@@ -1051,6 +1081,7 @@
         topic: q.tpl.topic || '', mode: 'paper' });
     });
     paper.graded = true;
+    paper.submitting = false;
     paper.timedOut = false;
     hideTimeUpDialog();
     stopPaperTimer();                              // 交卷即收表，底栏消失
@@ -1058,7 +1089,9 @@
     unlockPaperUI();
     Store.savePaper({ id: paper.id, createdAt: paper.createdAt, size: paper.questions.length, score: 0 });
     renderPaper();
-    autoMailReport('试卷', paperSummaryText(paper));
+    var sb = $('#btnSubmitPaper');                  // 交完锁死按钮，别让学生以为还能再交
+    if (sb) { sb.disabled = true; sb.textContent = '✓ 已交卷'; }
+    autoMailReport('试卷', paperSummaryText(paper), paper.id);
     toast('已交卷');
     window.scrollTo(0, 0);
   }
@@ -1713,6 +1746,18 @@
       '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
+  /* 图选项题的 options 是空字符串（图在 optionsSvg 里），grader 会把「你写」写成（未作答）。
+     有选项下标时改写成「选项 A（题图）」，免得判卷时误以为学生根本没答。 */
+  function answerLabel(given, picked) {
+    if (picked !== null && picked !== undefined && !(Array.isArray(picked) && !picked.length)) {
+      var letters = Array.isArray(picked)
+        ? picked.map(function (i) { return optLetter(i); }).join('+')
+        : optLetter(picked);
+      return '选项' + letters + '（题图）';
+    }
+    return given || '';
+  }
+
   /* 把一轮作答整理成家长/老师能直接读的文字 */
   function roundSummaryText(results) {
     if (!results || !results.length) return '';
@@ -1721,8 +1766,9 @@
     results.forEach(function (r, i) {
       var mark = r.ok ? '✓ 对' : '✗ 错';
       var line = (i + 1) + '. [' + mark + '] ' + (r.stemText || '').replace(/\s+/g, ' ').slice(0, 80);
-      if (!r.ok) line += '　你写：' + r.given + '　正确答案：' + r.expected;
-      else if (r.given) line += '　你写：' + r.given;
+      var written = answerLabel(r.given, r.pickedIndex);
+      if (!r.ok) line += '　你写：' + written + '　正确答案：' + r.expected;
+      else if (written) line += '　你写：' + written;
       lines.push(line);
     });
     lines.push('');
@@ -1789,7 +1835,8 @@
       var a = p.answers[q.key] || {};
       var line = (i + 1) + '. [' + (a.ok ? '✓ 对' : '✗ 错') + '] ' +
         (q.stemText || '').replace(/\s+/g, ' ').slice(0, 80);
-      if (!a.ok) line += '　你写：' + (a.given || '(空)') + '　正确答案：' + (a.expected || '');
+      if (!a.ok) line += '　你写：' + (answerLabel(a.given, q.type === 'choice' ? a.picked : null) || '(空)') +
+        '　正确答案：' + (a.expected || '');
       lines.push(line);
     });
     var ok = p.questions.filter(function (q) { return p.answers[q.key] && p.answers[q.key].ok; }).length;
@@ -1799,15 +1846,41 @@
     return lines.join('\n');
   }
 
+  /* ---------- 自动汇报防重入 ----------
+   * 一轮只有一个 runId；同一 runId 只自动发一次信。
+   * 标记写在 localStorage（跨标签页共享），先落标记再发信 —— 宁可漏一封，也不要同一轮发两封。
+   * 标记保留 7 天，过期自动失效，避免 localStorage 无限增长。 */
+  var MAIL_DEDUPE_PREFIX = 'a1m1:mailed:';
+  var MAIL_DEDUPE_TTL = 7 * 86400000;
+  function mailDedupeKey(runId) { return MAIL_DEDUPE_PREFIX + String(runId); }
+  function wasMailed(runId) {
+    if (!runId) return false;
+    try {
+      var ts = +localStorage.getItem(mailDedupeKey(runId));
+      return !!ts && (Date.now() - ts) < MAIL_DEDUPE_TTL;
+    } catch (e) { return false; }
+  }
+  function markMailed(runId) {
+    if (!runId) return;
+    try { localStorage.setItem(mailDedupeKey(runId), String(Date.now())); } catch (e) {}
+  }
+  function newRunId(prefix) {
+    return (prefix || 'R') + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  }
+
   /* 交卷 / 练完一轮后自动把「答卷汇总 + 同步码」发到家长邮箱 */
-  function autoMailReport(kind, reportText) {
+  function autoMailReport(kind, reportText, runId) {
+    if (!runId || wasMailed(runId)) return false;
     var c = Store.current();
     var stats = SRS.stats();
     var head = '一次一百分 自动汇报（学生 ' + (c.name || c.sid || '?') + '｜' + kind + '）\n' +
+      '轮次ID：' + runId + '\n' +
       '已掌握 ' + stats.mastered + ' / 待清错题 ' + stats.wrong + ' / 到期待检测 ' + stats.due + '\n';
     var body = head + (reportText ? ('\n' + reportText + '\n\n') : '\n') +
       '── 同步码（后台自动收取合并，无需手动操作）──\n' + syncCode(true);
+    markMailed(runId);                         // 先落标记，跨标签页/连点都不会发第二封
     autoSendEmail('[1a1m-sync] ' + (c.sid || '') + ' ' + kind, body);
+    return true;
   }
 
   /* ---------------- 题目反馈（bug 上报，同样走 FormSubmit 到家长邮箱） ---------------- */

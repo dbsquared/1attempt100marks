@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "sid": "43bgr",
+  "name": "丘小团",
+  "date": "2026-12-04",
+  "time": "16:25",
+  "paper": "Y2 数学英文卷",
+  "total": 12,
+  "rawOk": 7,
+  "finalOk": 6,
+  "note": "同步码首次携带完整逐题作答 h：12 题的 vars/given/expected/lang 齐全，题干、配图、解析全部按原题数值还原。机器原始判分 7/12；人工裁定：第 7、12 题选择题未作答、正确答案恰为 A（下标 0），被 grader 的 Number(null)===0 误判为答对，改判为错；第 9 题考生实际选 D，同步码记成「None of the above」，改判为对。",
+  "rulingText": "人工裁定：第 7 题（y2wq-22）与第 12 题（y2wq-28）未作答，改判为错；第 9 题（y2wq-24）考生实际选 D，与正确答案一致，改判为对",
+  "excluded": ["y2wq-22", "y2wq-28"],
+  "excludedWhy": "前两题从「机器判对的 7 题」中剔除，计入真实错题；不是凭空排除，是修正判分器把空答案判对的漏洞。第 9 题是反向改判为对，不在 excluded 内。",
+  "legend": [
+    { "cls": "lg-ok", "text": "✓ 答对" },
+    { "cls": "lg-bad", "text": "✗ 答错" }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "id": "y2wq-07",
+      "vars": { "S": 762, "A": 305 },
+      "stemText": "The total length of Pole A and Pole B is 762 cm. If Pole A is 305 cm long, how m",
+      "given": "152",
+      "expected": "152",
+      "verdict": "对",
+      "title": "两根杆子相差多少"
+    },
+    {
+      "no": 2,
+      "id": "y2wq-37",
+      "vars": { "m": 3, "lo": 81, "hi": 99, "ans": 89 },
+      "stemText": "When n is divided by 5, the remainder is 4. When n is divided by 3, the remainde",
+      "given": "97 93 91 89 87 83",
+      "expected": "89",
+      "verdict": "错",
+      "title": "除以 5 余 4、除以 3 余 2、除以 2 余 1",
+      "coach": {
+        "topic": "余数与周期",
+        "title": "三个余数都差 1 → 想 n＋1",
+        "tips": [
+          "先问孩子：「除以 5 余 4、除以 3 余 2、除以 2 余 1，这三个余数有什么共同点？」——都比除数<b>少 1</b>，所以 n＋1 同时能被 5、3、2 整除。",
+          "关键点：5、3、2 的最小公倍数是 <b>30</b>；在 81 与 99 之间，30 的倍数只有 <b>90</b>，所以 n＝90−1＝<b>89</b>。",
+          "孩子把 97、93、91、89、87、83 都写上去了，但题目要的是<b>一个数</b>。逐个检验：97÷5 余 2、93÷5 余 3、91÷5 余 1、87÷5 余 2、83÷5 余 3，只有 <b>89</b> 三个条件全满足。教他「先找结构，再筛选」，不要靠罗列。"
+        ]
+      }
+    },
+    {
+      "no": 3,
+      "id": "y2wq-10",
+      "vars": { "A": 276, "d": 66 },
+      "stemText": "String A is 276 cm long. String B is 66 cm shorter than String A. Find the total",
+      "given": "486",
+      "expected": "486",
+      "verdict": "对",
+      "title": "两根绳子求总长"
+    },
+    {
+      "no": 4,
+      "id": "y2wq-35",
+      "vars": { "c1": 6, "c2": 3, "c3": 2, "c4": 2, "plu": "balls", "ans": 9, "o1": 8, "o2": 7, "o3": 6 },
+      "stemText": "There are 6 red balls, 3 green balls, 2 yellow balls and 2 white balls in a bag.",
+      "given": "9",
+      "expected": "9",
+      "verdict": "对",
+      "title": "四种颜色的球，至少摸几个才有 3 个同色"
+    },
+    {
+      "no": 5,
+      "id": "y2wq-04",
+      "vars": { "p": 118, "s": 63, "t": 299 },
+      "stemText": "Peter has $118 more than Tom. Sandy has $63 less than Peter. If Tom has $299, ho",
+      "given": "354",
+      "expected": "354",
+      "verdict": "对",
+      "title": "三个人比多少求第三人的钱"
+    },
+    {
+      "no": 6,
+      "id": "y2wq-16",
+      "vars": { "s": 4, "maxSide": 60 },
+      "stemText": "Mike drew four squares with the same centre. The side length of the smallest squ",
+      "given": "52",
+      "expected": "60",
+      "verdict": "错",
+      "title": "同心正方形最大边长",
+      "coach": {
+        "topic": "倍数 · 图形规律",
+        "title": "四层同心正方形，间距每次翻倍",
+        "tips": [
+          "先让孩子在图上一层层指出来：4 个正方形之间只有 <b>3 段间隔</b>，依次是 4、8、16 单位。",
+          "关键点：每条边比里面那条多出<b>左右各一段</b>间距，所以边长依次是 4 → 4＋2×4＝12 → 12＋2×8＝28 → 28＋2×16＝<b>60</b>。",
+          "孩子写了 52，多半是把间距直接相加、漏算了「两侧各一段」。画个简图标出每边两端各延伸多少，比纯讲算式直观得多。"
+        ]
+      }
+    },
+    {
+      "no": 7,
+      "id": "y2wq-22",
+      "vars": { "b": 4, "s": 7, "ans": 32, "o1": 25, "o2": 31, "o3": 33, "o4": 39 },
+      "stemText": "Find the missing number in the number puzzle below.",
+      "given": "（未作答）",
+      "expected": "32",
+      "verdict": "错",
+      "title": "3×3 方阵里每行每列都多同一个数",
+      "coach": {
+        "topic": "数字规律",
+        "title": "先找相邻格子的差，再数走了几步",
+        "tips": [
+          "孩子这一题<b>没有作答</b>，先别急着讲答案，问一句：「图上已有的数，横向看相邻两格差多少？竖向呢？」",
+          "关键点：每往右一格或往下一格都<b>加 7</b>；缺的格子在起点 4 的右下方，共走 4 步，所以 4＋4×7＝<b>32</b>。",
+          "教他一个通用动作：找规律题先在图上标出「＋7」的箭头，数清楚走了几步再算；不要盯着空格猜。"
+        ]
+      }
+    },
+    {
+      "no": 8,
+      "id": "y2wq-27",
+      "vars": { "b": 2, "c": 7, "x": 3, "e": 9, "A": 18, "D": 36, "ans": 3, "o1": 4, "o2": 2, "o3": 5, "o4": 1 },
+      "stemText": "Given that 18 ÷ 2 × (7 − n) = 36, find the value of n.",
+      "given": "3",
+      "expected": "3",
+      "verdict": "对",
+      "title": "从混合运算式里倒推 n"
+    },
+    {
+      "no": 9,
+      "id": "y2wq-24",
+      "vars": {},
+      "stemText": "Find the missing figure in the diagram below.",
+      "given": "D",
+      "expected": "D",
+      "verdict": "对",
+      "title": "每行前两格叠在一起就是第三格",
+      "note": "同步码 h 把这次作答记成了「None of the above」；家长确认考生实际选的是 D（正确选项），按裁定改判为答对、不进错题本。",
+      "coach": {
+        "topic": "图形规律 · 叠加",
+        "title": "把前两格的线段全部保留",
+        "tips": [
+          "让孩子拿铅笔在图上描：每一行把<b>第 1 格和第 2 格的线段全画到第 3 格</b>，一条都不丢，看看是不是正好等于已有的第三格。",
+          "第三行两个「5」字形叠加，还是「5」字形再加中间那条竖线，对应 <b>D</b>；这次考生判断正确。",
+          "这类题的通用动作是<b>逐条线段核对</b>，别凭整体印象选「以上都不是」。"
+        ]
+      }
+    },
+    {
+      "no": 10,
+      "id": "y2wq-09",
+      "vars": { "m": 1, "s1": 30, "s2": 20, "c1": 3, "b1": 2, "c2": 1, "b2": 4, "det": 10, "cube": 8, "ball": 3, "nB": 10, "nM": 30, "p1c": 0, "u1c": "cubes", "p1b": 0, "u1b": "balls", "p2c": 1, "u2c": "cube", "p2b": 0, "u2b": "balls", "pP": 0, "uPb": "balls", "nBP": 0, "uNb": "balls" },
+      "stemText": "The first scale holds 3 cubes and 2 balls. The second scale holds 1 cube and 4 b",
+      "given": "（未作答）",
+      "expected": "3",
+      "verdict": "错",
+      "title": "两台秤求一个物体的质量",
+      "coach": {
+        "topic": "等量代换",
+        "title": "用第二台秤把方块换成球",
+        "tips": [
+          "孩子这题<b>空着</b>。先让他读出两台秤的数：第一台 30 千克，第二台 20 千克，别急着列方程。",
+          "关键点：第二台是「1 方块＋4 球＝20」，所以 1 方块＝20−4 球。代入第一台：3×20＝60，比第一台的 30 多出 30 千克，正好对应 3×4−2＝<b>10 个球</b>，所以一个球＝30÷10＝<b>3 千克</b>。",
+          "讲的时候可以画两架天平，把方块逐个换成球，孩子更容易看懂「多出来的重量是谁」。"
+        ]
+      }
+    },
+    {
+      "no": 11,
+      "id": "y2wq-13",
+      "vars": { "n": 7, "big": 9, "small": 5 },
+      "stemText": "Which of the following fractions is the smallest?",
+      "given": "（未作答）",
+      "expected": "1/9",
+      "verdict": "错",
+      "title": "找出最小的分数",
+      "coach": {
+        "topic": "分数比较",
+        "title": "分子相同看分母，分母越大越小",
+        "tips": [
+          "孩子这题<b>没有作答</b>。先问：「四个分数里，哪个分子是 2？」——2/7，分子比别人大，肯定不是最小的，先划掉。",
+          "剩下 1/5、1/7、1/9，分子都是 1，<b>分母越大分数越小</b>，所以最小的是 <b>1/9</b>。",
+          "可以用切披萨打比方：同样 1 块，分给 9 个人比给 5 个人，每人拿到的小。"
+        ]
+      }
+    },
+    {
+      "no": 12,
+      "id": "y2wq-28",
+      "vars": { "N": 14, "d": 2, "ans": 26, "o1": 28, "o2": 30, "o3": 24, "o4": 22 },
+      "stemText": "14 pots of flowers were placed evenly along the school corridor starting at the ",
+      "given": "（未作答）",
+      "expected": "26 m",
+      "verdict": "错",
+      "title": "一排花盆之间的距离与走廊长度",
+      "coach": {
+        "topic": "植树问题",
+        "title": "14 盆花只有 13 个间隔",
+        "tips": [
+          "孩子这题<b>空着</b>。先让他用手指着图数：14 盆花从走廊一端摆到另一端，中间一共有几个「空档」？——<b>13 个</b>，不是 14 个。",
+          "关键点：间隔数＝盆数−1，所以走廊长 13×2＝<b>26 米</b>。",
+          "这类题最容易直接拿 14×2＝28。带他在纸上画 4 个点试试：4 个点只有 3 个间隔，先建立「点数比间隔数多 1」的感觉。"
+        ]
+      }
+    }
+  ]
+}

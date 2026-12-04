@@ -68,13 +68,16 @@
 
     if (q.type === 'choice') {
       var picked = input;
+      /* ★ 未作答绝不能算对：正确答案是 A（下标 0）时，Number(null) === 0 曾把空答案判成对。
+         2026-12-04 一次试卷里 y2wq-22 / y2wq-28 两题就是这样被误判为答对。 */
+      var hasPick = Array.isArray(picked) ? picked.length > 0 : (picked !== null && picked !== undefined);
       if (Array.isArray(q.correctIndex)) {
         var set = {}; (picked || []).forEach(function (i) { set[i] = 1; });
         var need = q.correctIndex;
-        ok = need.length === (picked || []).length && need.every(function (i) { return set[i]; });
+        ok = hasPick && need.length === (picked || []).length && need.every(function (i) { return set[i]; });
         given = (picked || []).map(function (i) { return q.options[i]; }).join('、');
       } else {
-        ok = Number(picked) === Number(q.correctIndex);
+        ok = hasPick && Number(picked) === Number(q.correctIndex);
         given = picked === undefined || picked === null ? '' : q.options[picked];
       }
       expected = Array.isArray(q.correctIndex)

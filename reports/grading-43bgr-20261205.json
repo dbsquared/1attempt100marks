@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "sid": "43bgr",
+  "name": "丘小团",
+  "date": "2026-12-05",
+  "time": "14:27",
+  "paper": "Y2 数学英文卷",
+  "total": 12,
+  "rawOk": 10,
+  "finalOk": 10,
+  "note": "同步码带完整逐题作答 h，12 题的 vars/given/expected/lang 齐全，题干、配图、解析全部按原题数值还原。10 对 2 错。邮件汇总里第 2 题显示「选项E（题图）」是前端 answerLabel 的显示 bug（有文字的选项也被改写成选项字母），实际所选答案是 23，已修复为按选项文字显示。",
+  "rulingText": "本次无人工裁定",
+  "excluded": [],
+  "excludedWhy": "本次没有人工裁定排除的题。",
+  "legend": [
+    { "cls": "lg-ok", "text": "✓ 答对" },
+    { "cls": "lg-bad", "text": "✗ 答错" }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "id": "y2wq-38",
+      "vars": { "t": 7, "v1": 52, "v2": 66, "D": 826, "ans": 66 },
+      "stemText": "The distance between 2 train stations, A and B, is 826 km. A train travels from ",
+      "given": "66",
+      "expected": "66",
+      "verdict": "对",
+      "title": "两列火车相向而行，几小时相遇"
+    },
+    {
+      "no": 2,
+      "id": "y2wq-25",
+      "vars": { "m": 3, "ans": 24, "o1": 23, "o2": 25, "o3": 20, "o4": 28 },
+      "stemText": "How many triangles are there in the figure below?",
+      "given": "23",
+      "expected": "24",
+      "verdict": "错",
+      "title": "图里一共有多少个三角形",
+      "coach": {
+        "topic": "图形计数 · 组合",
+        "title": "先数直线，再去掉共点的组合",
+        "tips": [
+          "先让孩子把图里的直线一根根数出来：三角形本身的 3 条边 + 从左下顶点连到右边的 3 条 + 从左边连到右下顶点的 1 条，一共 <b>7 条</b>。",
+          "任取 3 条线就能围成一个三角形，先算 C(7,3)＝<b>35</b>。但从左下顶点出发的 5 条线共点，任取 3 条围不成三角形，要扣掉 C(5,3)＝<b>10</b>；右下顶点 3 条线共点再扣 <b>1</b>。35−10−1＝<b>24</b>。",
+          "孩子答 23，正好少 1 —— 多半是漏掉了右下顶点那组共线，或把某个小三角形数重了。让他按「先数线、再分组扣」的步骤重做一遍，比逐个图形硬数可靠。"
+        ]
+      }
+    },
+    {
+      "no": 3,
+      "id": "y2wq-37",
+      "vars": { "m": 3, "lo": 81, "hi": 99, "ans": 89 },
+      "stemText": "When n is divided by 5, the remainder is 4. When n is divided by 3, the remainde",
+      "given": "89",
+      "expected": "89",
+      "verdict": "对",
+      "title": "除以 5 余 4、除以 3 余 2、除以 2 余 1"
+    },
+    {
+      "no": 4,
+      "id": "y2wq-04",
+      "vars": { "p": 157, "s": 68, "t": 323 },
+      "stemText": "Peter has $157 more than Tom. Sandy has $68 less than Peter. If Tom has $323, ho",
+      "given": "412",
+      "expected": "412",
+      "verdict": "对",
+      "title": "三个人比多少求第三人的钱"
+    },
+    {
+      "no": 5,
+      "id": "y2wq-30",
+      "vars": { "t1": 7, "t2": 5, "t3": 8, "l1": 8, "l2": 7, "r1": 4, "r2": 10, "S": 20, "l3": 5, "ans": 6 },
+      "stemText": "Find the missing number in the number puzzle below.",
+      "given": "2",
+      "expected": "6",
+      "verdict": "错",
+      "title": "三个三角形同一位置上的数加起来相等",
+      "coach": {
+        "topic": "数字规律",
+        "title": "把三个三角形当成一张表",
+        "tips": [
+          "让孩子把三组三角形按位置对齐看：上面一行 7＋5＋8＝<b>20</b>，左下这一行 8＋7＋5＝<b>20</b>。说明<b>同一个位置上的三个数加起来总是 20</b>。",
+          "右下这一行也要凑成 20：4＋10＋?＝20，所以缺的数是 <b>6</b>。",
+          "孩子答 2，可能是只盯着某一个三角形里的数找规律，没把三个三角形横向对齐。让他先用笔把三行各圈出来，写出每行的和，再求缺数。"
+        ]
+      }
+    },
+    {
+      "no": 6,
+      "id": "y2wq-09",
+      "vars": { "m": 3, "s1": 20, "s2": 30, "c1": 1, "b1": 2, "c2": 1, "b2": 4, "det": 2, "cube": 10, "ball": 5, "nB": 2, "nM": 10, "p1c": 1, "u1c": "cube", "p1b": 0, "u1b": "balls", "p2c": 1, "u2c": "cube", "p2b": 0, "u2b": "balls", "pP": 0, "uPb": "balls", "nBP": 0, "uNb": "balls" },
+      "stemText": "The first scale holds 1 cube and 2 balls. The second scale holds 1 cube and 4 ba",
+      "given": "5",
+      "expected": "5",
+      "verdict": "对",
+      "title": "两台秤求一个物体的质量"
+    },
+    {
+      "no": 7,
+      "id": "y2wq-36",
+      "vars": { "k": 3, "a1": 53, "a2": 52, "a3": 63, "b1": 50, "b2": 46, "b3": 54, "c1": 38, "c2": 31, "ans": 36, "o1": 38, "o2": 35, "o3": 33 },
+      "stemText": "Find the missing number.",
+      "given": "36",
+      "expected": "36",
+      "verdict": "对",
+      "title": "三行数字方阵，每列相邻两行的差递增"
+    },
+    {
+      "no": 8,
+      "id": "y2wq-24",
+      "vars": {},
+      "stemText": "Find the missing figure in the diagram below.",
+      "given": "D",
+      "expected": "D",
+      "verdict": "对",
+      "title": "每行前两格叠在一起就是第三格"
+    },
+    {
+      "no": 9,
+      "id": "y2wq-31",
+      "vars": { "N": 15, "g": 6, "T": 42, "ans": 6, "o1": 7, "o2": 5, "o3": 9, "o4": 8 },
+      "stemText": "There were 15 children at a Chinese New Year Party. Each girl was given 4 balloo",
+      "given": "6",
+      "expected": "6",
+      "verdict": "对",
+      "title": "每个女孩 4 个气球、每个男孩 2 个"
+    },
+    {
+      "no": 10,
+      "id": "y2wq-27",
+      "vars": { "b": 2, "c": 11, "x": 4, "e": 6, "A": 12, "D": 42, "ans": 4, "o1": 5, "o2": 3, "o3": 6, "o4": 2 },
+      "stemText": "Given that 12 ÷ 2 × (11 − n) = 42, find the value of n.",
+      "given": "4",
+      "expected": "4",
+      "verdict": "对",
+      "title": "从混合运算式里倒推 n"
+    },
+    {
+      "no": 11,
+      "id": "y2wq-10",
+      "vars": { "A": 179, "d": 99 },
+      "stemText": "String A is 179 cm long. String B is 99 cm shorter than String A. Find the total",
+      "given": "259",
+      "expected": "259",
+      "verdict": "对",
+      "title": "两根绳子求总长"
+    },
+    {
+      "no": 12,
+      "id": "y2wq-14",
+      "vars": { "p1": 40, "p2": 60, "price": 100, "n50": 2, "r50": 0, "n20": 0, "r20": 0, "n10": 0, "r10": 0, "n5": 0, "minCoins": 2 },
+      "stemText": "Anna has plenty of 5c, 10c, 20c and 50c coins. She buys two items costing 40 cen",
+      "given": "2",
+      "expected": "2",
+      "verdict": "对",
+      "title": "用尽可能少的硬币付款"
+    }
+  ]
+}

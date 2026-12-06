@@ -40,6 +40,19 @@
       "report": "paper-43bgr-20261204.html",
       "wrongReport": "wrong-report-43bgr-20261204.html",
       "source": "[1a1m-sync] 43bgr 试卷"
+    },
+    {
+      "id": "20261205-1",
+      "date": "2026-12-05",
+      "time": "14:27",
+      "paper": "Y2 数学英文卷",
+      "total": 12,
+      "correct": 10,
+      "rawCorrect": 10,
+      "note": "同步码带完整逐题作答 h，12 题全部还原；10 对 2 错（y2wq-25 数三角形、y2wq-30 三角形数阵）。无人工裁定。",
+      "report": "paper-43bgr-20261205.html",
+      "wrongReport": "wrong-report-43bgr-20261205.html",
+      "source": "[1a1m-sync] 43bgr 试卷"
     }
   ]
 }

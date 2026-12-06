@@ -1749,6 +1749,8 @@
   /* 图选项题的 options 是空字符串（图在 optionsSvg 里），grader 会把「你写」写成（未作答）。
      有选项下标时改写成「选项 A（题图）」，免得判卷时误以为学生根本没答。 */
   function answerLabel(given, picked) {
+    /* 选项本身有文字（如「23」）就显示文字；只有图选项（空字符串 →（未作答））才回退到选项字母 */
+    if (given && given !== '（未作答）') return given;
     if (picked !== null && picked !== undefined && !(Array.isArray(picked) && !picked.length)) {
       var letters = Array.isArray(picked)
         ? picked.map(function (i) { return optLetter(i); }).join('+')

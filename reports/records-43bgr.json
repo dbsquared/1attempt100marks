@@ -53,6 +53,19 @@
       "report": "paper-43bgr-20261205.html",
       "wrongReport": "wrong-report-43bgr-20261205.html",
       "source": "[1a1m-sync] 43bgr 试卷"
+    },
+    {
+      "id": "20261213-1",
+      "date": "2026-12-13",
+      "time": "15:21",
+      "paper": "Y2 数学英文卷",
+      "total": 12,
+      "correct": 11,
+      "rawCorrect": 11,
+      "note": "同步码带完整逐题作答 h，12 题全部按原题数值还原；11 对 1 错（y2wq-36 三行数字方阵求缺数，整题未作答，正确答案 52）。无人工裁定。邮件带轮次ID P1797134183581。",
+      "report": "paper-43bgr-20261213.html",
+      "wrongReport": "wrong-report-43bgr-20261213.html",
+      "source": "[1a1m-sync] 43bgr 试卷"
     }
   ]
 }

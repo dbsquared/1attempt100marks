@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "sid": "43bgr",
+  "name": "丘小团",
+  "date": "2026-12-13",
+  "time": "15:21",
+  "paper": "Y2 数学英文卷",
+  "total": 12,
+  "rawOk": 11,
+  "finalOk": 11,
+  "note": "同步码带完整逐题作答 h，12 题的 vars/given/expected/lang 齐全，题干、配图、解析全部按原题数值还原，无 unrestored。11 对 1 错。邮件带轮次ID P1797134183581，说明防重入版本生效。唯一错题 y2wq-36 是未作答（正确答案 52）；判分器「未作答不判对」的修复已生效，机器判定与人工复核一致。",
+  "rulingText": "本次无人工裁定",
+  "excluded": [],
+  "excludedWhy": "本次没有人工裁定排除的题。",
+  "legend": [
+    {
+      "cls": "lg-ok",
+      "text": "✓ 答对"
+    },
+    {
+      "cls": "lg-bad",
+      "text": "✗ 答错"
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "id": "y2wq-22",
+      "vars": {
+        "b": 3,
+        "s": 8,
+        "ans": 35,
+        "o1": 27,
+        "o2": 34,
+        "o3": 36,
+        "o4": 43
+      },
+      "stemText": "Find the missing number in the number puzzle below.",
+      "given": "35",
+      "expected": "35",
+      "verdict": "对",
+      "title": "3×3 方阵里每行每列都多同一个数"
+    },
+    {
+      "no": 2,
+      "id": "y2wq-09",
+      "vars": {
+        "m": 1,
+        "s1": 40,
+        "s2": 30,
+        "c1": 3,
+        "b1": 2,
+        "c2": 1,
+        "b2": 4,
+        "det": 10,
+        "cube": 10,
+        "ball": 5,
+        "nB": 10,
+        "nM": 50,
+        "p1c": 0,
+        "u1c": "cubes",
+        "p1b": 0,
+        "u1b": "balls",
+        "p2c": 1,
+        "u2c": "cube",
+        "p2b": 0,
+        "u2b": "balls",
+        "pP": 0,
+        "uPb": "balls",
+        "nBP": 0,
+        "uNb": "balls"
+      },
+      "stemText": "The first scale holds 3 cubes and 2 balls. The second scale holds 1 cube and 4 b",
+      "given": "5",
+      "expected": "5",
+      "verdict": "对",
+      "title": "两台秤求一个圆球的质量"
+    },
+    {
+      "no": 3,
+      "id": "y2wq-34",
+      "vars": {
+        "a": 13,
+        "b": 2,
+        "c": 6,
+        "a1": 14,
+        "ch": 8,
+        "ans": 106,
+        "o1": 104,
+        "o2": 105,
+        "o3": 107,
+        "o4": 108
+      },
+      "stemText": "A teacher has a bag of sweets. If she gives each student 13 sweets, 2 sweets wil",
+      "given": "106",
+      "expected": "106",
+      "verdict": "对",
+      "title": "每人 13 颗剩 2 颗、每人 14 颗差 6 颗"
+    },
+    {
+      "no": 4,
+      "id": "y2wq-17",
+      "vars": {
+        "T": 99,
+        "ans": 189,
+        "o1": 198,
+        "o2": 188,
+        "o3": 190,
+        "o4": 108
+      },
+      "stemText": "A comic book has 99 pages. How many digits in total are used to number all the p",
+      "given": "189",
+      "expected": "189",
+      "verdict": "对",
+      "title": "给 99 页的书编页码一共用多少个数字"
+    },
+    {
+      "no": 5,
+      "id": "y2wq-28",
+      "vars": {
+        "N": 8,
+        "d": 3,
+        "ans": 21,
+        "o1": 24,
+        "o2": 27,
+        "o3": 18,
+        "o4": 15
+      },
+      "stemText": "8 pots of flowers were placed evenly along the school corridor starting at the e",
+      "given": "21 m",
+      "expected": "21 m",
+      "verdict": "对",
+      "title": "8 盆花等距离摆放，求走廊长度"
+    },
+    {
+      "no": 6,
+      "id": "y2wq-39",
+      "vars": {
+        "m": 2,
+        "ans": 15
+      },
+      "stemText": "How many triangles are there in the figure below?",
+      "given": "15",
+      "expected": "15",
+      "verdict": "对",
+      "title": "带字母标注的图形里数三角形"
+    },
+    {
+      "no": 7,
+      "id": "y2wq-18",
+      "vars": {
+        "n": 7,
+        "ans": 28,
+        "o1": 49,
+        "o2": 27,
+        "o3": 29,
+        "o4": 31
+      },
+      "stemText": "In the number pattern below, what is the last number in the 7th row?",
+      "given": "28",
+      "expected": "28",
+      "verdict": "对",
+      "title": "数字三角形第 7 行的最后一个数"
+    },
+    {
+      "no": 8,
+      "id": "y2wq-38",
+      "vars": {
+        "t": 10,
+        "v1": 52,
+        "v2": 65,
+        "D": 1170,
+        "ans": 65
+      },
+      "stemText": "The distance between 2 train stations, A and B, is 1170 km. A train travels from",
+      "given": "65",
+      "expected": "65",
+      "verdict": "对",
+      "title": "两列火车相向而行，求相遇时间"
+    },
+    {
+      "no": 9,
+      "id": "y2wq-19",
+      "vars": {
+        "a": 12,
+        "b": 3,
+        "c": 2,
+        "a1": 13,
+        "ch": 5,
+        "ans": 63,
+        "o1": 61,
+        "o2": 65,
+        "o3": 68,
+        "o4": 60
+      },
+      "stemText": "Lily has some sweets. If she gives each child 12 sweets, there are 3 sweets left",
+      "given": "63",
+      "expected": "63",
+      "verdict": "对",
+      "title": "每人 12 颗剩 3 颗、每人 13 颗差 2 颗"
+    },
+    {
+      "no": 10,
+      "id": "y2wq-20",
+      "vars": {
+        "N": 10,
+        "r": 7,
+        "L": 34,
+        "ans": 7,
+        "o1": 3,
+        "o2": 8,
+        "o3": 6,
+        "o4": 9
+      },
+      "stemText": "The farmer has 10 chickens and rabbits. He counted that there are 34 legs altoge",
+      "given": "7",
+      "expected": "7",
+      "verdict": "对",
+      "title": "鸡和兔一共 34 条腿，求兔的只数"
+    },
+    {
+      "no": 11,
+      "id": "y2wq-36",
+      "vars": {
+        "k": 4,
+        "a1": 68,
+        "a2": 62,
+        "a3": 88,
+        "b1": 64,
+        "b2": 54,
+        "b3": 76,
+        "c1": 48,
+        "c2": 34,
+        "ans": 52,
+        "o1": 54,
+        "o2": 51,
+        "o3": 49
+      },
+      "stemText": "Find the missing number.",
+      "given": "（未作答）",
+      "expected": "52",
+      "verdict": "错",
+      "title": "三行数字方阵，每列相邻两行的差递增",
+      "coach": {
+        "topic": "数字方阵规律 · 按列找差",
+        "title": "竖着看，把每一列「减了多少」写出来",
+        "tips": [
+          "这题孩子<b>整题留白</b>，不是算错。先别急着报答案：让他拿笔在图上画三条竖线，把每一列从上到下的差写出来 —— 68−64＝<b>4</b>，62−54＝<b>8</b>，88−76＝<b>12</b>。",
+          "第一行的差是 4、8、12，每次多 4；再看第二行到第三行：64−48＝<b>16</b>，54−34＝<b>20</b>，也是每次多 4，所以第三列下一次该减 <b>24</b>。缺的数就是 76−24＝<b>52</b>。（记法：每列依次减 k、2k、3k，再减 4k、5k、6k，这里 k＝4。）",
+          "这类题<b>横着找规律是找不到</b>的，务必先竖着对齐。选项里有 52，别被「以上都不是」带走。下次遇到一时看不出的题，先把两列的差值写出来、至少选一个把握大的选项，别整题空着 —— 空题一定不得分。"
+        ]
+      }
+    },
+    {
+      "no": 12,
+      "id": "y2wq-29",
+      "vars": {
+        "a1": 2,
+        "b1": 3,
+        "a2": 6,
+        "b2": 8,
+        "a3": 5,
+        "b3": 5,
+        "a4": 4,
+        "b4": 3,
+        "r1": 1,
+        "r2": 28,
+        "r3": 20,
+        "ans": 13,
+        "o1": 7,
+        "o2": 12,
+        "o3": 9,
+        "o4": 16
+      },
+      "stemText": "Given that 2 ⊙ 3 = 1, 6 ⊙ 8 = 28, 5 ⊙ 5 = 20, find the value of 4 ⊙ 3.",
+      "given": "13",
+      "expected": "13",
+      "verdict": "对",
+      "title": "已知 2⊙3=1、6⊙8=28、5⊙5=20，求 4⊙3"
+    }
+  ]
+}

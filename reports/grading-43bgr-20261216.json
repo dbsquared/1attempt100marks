@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "sid": "43bgr",
+  "name": "丘小团",
+  "date": "2026-12-16",
+  "time": "18:04",
+  "paper": "Y2 数学英文卷",
+  "total": 12,
+  "rawOk": 11,
+  "finalOk": 11,
+  "note": "同步码带完整逐题作答 h，12 题的 vars/given/expected/lang 齐全，题干、配图、解析全部按原题数值还原，无 unrestored。11 对 1 错。邮件带轮次ID P1797403426841，防重入版本持续生效。唯一错题 y2wq-08：两步减法都算对（13−10=3、11−5=6），最后把「多多少」做成了求和 3+6=9，正确应是 6−3=3。本次无人工裁定。",
+  "rulingText": "本次无人工裁定",
+  "excluded": [],
+  "excludedWhy": "本次没有人工裁定排除的题。",
+  "legend": [
+    {
+      "cls": "lg-ok",
+      "text": "✓ 答对"
+    },
+    {
+      "cls": "lg-bad",
+      "text": "✗ 答错"
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "id": "y2wq-36",
+      "vars": {
+        "k": 3,
+        "a1": 76,
+        "a2": 55,
+        "a3": 71,
+        "b1": 73,
+        "b2": 49,
+        "b3": 62,
+        "c1": 61,
+        "c2": 34,
+        "ans": 44,
+        "o1": 46,
+        "o2": 43,
+        "o3": 41
+      },
+      "stemText": "Find the missing number.",
+      "given": "44",
+      "expected": "44",
+      "verdict": "对",
+      "title": "三行数字方阵，每列相邻两行的差递增"
+    },
+    {
+      "no": 2,
+      "id": "y2wq-08",
+      "vars": {
+        "d1": 13,
+        "p1": 11,
+        "d2": 10,
+        "p2": 5
+      },
+      "stemText": "Dennis had $13 and Paul had $11. Dennis spent $10 while Paul spent $5. How much ",
+      "given": "9",
+      "expected": "3",
+      "verdict": "错",
+      "title": "两人各花掉一部分后，谁剩得多、多多少",
+      "coach": {
+        "topic": "钱币比较 · 读懂「多多少」",
+        "title": "两步减法都对了，最后一步把「比多少」做成了「一共」",
+        "tips": [
+          "先肯定孩子：两步减法其实都算对了。丹尼斯 13−10＝<b>3</b> 元，保罗 11−5＝<b>6</b> 元，把这两个数写在人名旁边，别急着列总式。",
+          "他答的 <b>9</b> 正好是 3＋6，也就是「两人一共剩多少」。但题目问的是 \"How much <b>more</b> money had Paul left <b>than</b> Dennis?\" —— 保罗<b>比</b>丹尼斯<b>多</b>多少，是比多少，要相减：6−3＝<b>3</b> 元。让孩子把 \"more ... than\" 圈出来；见到 altogether / in total 才是求和。",
+          "回头验一下：保罗 6 元、丹尼斯 3 元，6−3＝3，保罗确实只多 3 元；要是多 9 元，保罗得有 12 元才对。这类题的失分点不在计算，在最后一步选加还是减 —— 做完让他把答案代回句子里读一遍。"
+        ]
+      }
+    },
+    {
+      "no": 3,
+      "id": "y2wq-26",
+      "vars": {
+        "k": 4,
+        "c1": 4,
+        "c2": 7,
+        "c3": 6,
+        "c4": 4,
+        "ans": 13,
+        "o1": 12,
+        "o2": 11,
+        "o3": 14,
+        "o4": 10
+      },
+      "stemText": "There are 4 green, 7 white, 6 red and 4 orange balls in a bag. Shawn is blind-fo",
+      "given": "13",
+      "expected": "13",
+      "verdict": "对",
+      "title": "闭眼摸球，保证有 4 个同色至少摸几个"
+    },
+    {
+      "no": 4,
+      "id": "y2wq-02",
+      "vars": {
+        "d": 31,
+        "Y": 82
+      },
+      "stemText": "A yellow ribbon is 31 cm longer than a red ribbon. If the yellow ribbon is 82 cm",
+      "given": "133",
+      "expected": "133",
+      "verdict": "对",
+      "title": "黄丝带比红丝带长 31 cm，求两条总长"
+    },
+    {
+      "no": 5,
+      "id": "y2wq-34",
+      "vars": {
+        "a": 13,
+        "b": 6,
+        "c": 3,
+        "a1": 14,
+        "ch": 9,
+        "ans": 123,
+        "o1": 117,
+        "o2": 122,
+        "o3": 124,
+        "o4": 129
+      },
+      "stemText": "A teacher has a bag of sweets. If she gives each student 13 sweets, 6 sweets wil",
+      "given": "123",
+      "expected": "123",
+      "verdict": "对",
+      "title": "每人 13 颗剩 6 颗、每人 14 颗差 3 颗"
+    },
+    {
+      "no": 6,
+      "id": "y2wq-16",
+      "vars": {
+        "s": 4,
+        "maxSide": 60
+      },
+      "stemText": "Mike drew four squares with the same centre. The side length of the smallest squ",
+      "given": "60",
+      "expected": "60",
+      "verdict": "对",
+      "title": "四个同心正方形，求最大边长"
+    },
+    {
+      "no": 7,
+      "id": "y2wq-14",
+      "vars": {
+        "p1": 45,
+        "p2": 85,
+        "price": 130,
+        "n50": 2,
+        "r50": 30,
+        "n20": 1,
+        "r20": 10,
+        "n10": 1,
+        "r10": 0,
+        "n5": 0,
+        "minCoins": 4
+      },
+      "stemText": "Anna has plenty of 5c, 10c, 20c and 50c coins. She buys two items costing 45 cen",
+      "given": "4",
+      "expected": "4",
+      "verdict": "对",
+      "title": "用尽可能少的硬币正好付 130 分"
+    },
+    {
+      "no": 8,
+      "id": "y2wq-31",
+      "vars": {
+        "N": 10,
+        "g": 7,
+        "T": 34,
+        "ans": 7,
+        "o1": 8,
+        "o2": 6,
+        "o3": 3,
+        "o4": 9
+      },
+      "stemText": "There were 10 children at a Chinese New Year Party. Each girl was given 4 balloo",
+      "given": "7",
+      "expected": "7",
+      "verdict": "对",
+      "title": "10 个小朋友共 34 个气球，求女孩人数"
+    },
+    {
+      "no": 9,
+      "id": "y2wq-01",
+      "vars": {
+        "T": 106,
+        "a": 54,
+        "b": 18
+      },
+      "stemText": "Mark had 106 marbles. He gave 54 marbles to George and 18 marbles to Nick. How m",
+      "given": "34",
+      "expected": "34",
+      "verdict": "对",
+      "title": "106 颗弹珠送出去两次，还剩多少"
+    },
+    {
+      "no": 10,
+      "id": "y2wq-39",
+      "vars": {
+        "m": 1,
+        "ans": 8
+      },
+      "stemText": "How many triangles are there in the figure below?",
+      "given": "8",
+      "expected": "8",
+      "verdict": "对",
+      "title": "带字母标注的图形里数三角形"
+    },
+    {
+      "no": 11,
+      "id": "y2wq-22",
+      "vars": {
+        "b": 1,
+        "s": 8,
+        "ans": 33,
+        "o1": 25,
+        "o2": 32,
+        "o3": 34,
+        "o4": 41
+      },
+      "stemText": "Find the missing number in the number puzzle below.",
+      "given": "33",
+      "expected": "33",
+      "verdict": "对",
+      "title": "3×3 方阵里每行每列都多同一个数"
+    },
+    {
+      "no": 12,
+      "id": "y2wq-38",
+      "vars": {
+        "t": 6,
+        "v1": 53,
+        "v2": 44,
+        "D": 582,
+        "ans": 44
+      },
+      "stemText": "The distance between 2 train stations, A and B, is 582 km. A train travels from ",
+      "given": "44",
+      "expected": "44",
+      "verdict": "对",
+      "title": "两列火车相向而行，求相遇速度"
+    }
+  ]
+}

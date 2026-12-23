@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "sid": "43bgr",
+  "name": "丘小团",
+  "date": "2026-12-23",
+  "time": "15:53",
+  "paper": "Y2 数学英文卷",
+  "total": 12,
+  "rawOk": 9,
+  "finalOk": 9,
+  "note": "同步码带完整逐题作答 h，12 题的 vars/given/expected/lang 齐全，题干、配图、解析全部按原题数值还原，无 unrestored。9 对 3 错：y2wq-07（和差，答 146 正确 46）、y2wq-25（数三角形，答 31 正确 35）、y2wq-12（看秤读数，答 60 正确 260）。邮件带轮次ID P1798000488277。本次无人工裁定。",
+  "rulingText": "本次无人工裁定",
+  "excluded": [],
+  "excludedWhy": "本次没有人工裁定排除的题。",
+  "legend": [
+    {
+      "cls": "lg-ok",
+      "text": "✓ 答对"
+    },
+    {
+      "cls": "lg-bad",
+      "text": "✗ 答错"
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "id": "y2wq-11",
+      "vars": {
+        "L": 5,
+        "j": 4,
+        "c": 45
+      },
+      "stemText": "Lucy had $5. Julie had $4 more than Lucy. Julie bought a packet of tissue paper ",
+      "given": "8.55",
+      "expected": "8.55",
+      "verdict": "对",
+      "title": "先算朱莉的钱，再减 45 分买纸巾"
+    },
+    {
+      "no": 2,
+      "id": "y2wq-07",
+      "vars": {
+        "S": 520,
+        "A": 237
+      },
+      "stemText": "The total length of Pole A and Pole B is 520 cm. If Pole A is 237 cm long, how m",
+      "given": "146",
+      "expected": "46",
+      "verdict": "错",
+      "title": "两根杆子总长 520 cm、A 长 237 cm，求 B 比 A 长多少",
+      "coach": {
+        "topic": "和差问题 · 分两步写",
+        "title": "先求杆 B 的长度，再求差；用「拼回总长」验算",
+        "tips": [
+          "这题分两步，别列一个混式子。第一步先求杆 B：520−237＝<b>283</b> 厘米；第二步再求 B 比 A 长多少：283−237＝<b>46</b> 厘米。",
+          "孩子答 146，比 46 多了整整 100 —— 多半是第一步减法借位出了错（520−237 若错算成 383，383−237 正好得 146）。让他把 520−237 的竖式重算一遍，并验算 237＋283 是否等于 520。",
+          "也可以直接看双杆图：总长＝A＋A＋差＝237＋237＋差＝520，所以差＝520−474＝<b>46</b>。做完把 237、283、46 三个数放回图上对一遍，100 的偏差一眼就能看出来。"
+        ]
+      }
+    },
+    {
+      "no": 3,
+      "id": "y2wq-13",
+      "vars": {
+        "n": 7,
+        "big": 10,
+        "small": 5
+      },
+      "stemText": "Which of the following fractions is the smallest?",
+      "given": "1/10",
+      "expected": "1/10",
+      "verdict": "对",
+      "title": "找出最小的分数"
+    },
+    {
+      "no": 4,
+      "id": "y2wq-30",
+      "vars": {
+        "t1": 5,
+        "t2": 4,
+        "t3": 8,
+        "l1": 7,
+        "l2": 5,
+        "r1": 3,
+        "r2": 6,
+        "S": 17,
+        "l3": 5,
+        "ans": 8
+      },
+      "stemText": "Find the missing number in the number puzzle below.",
+      "given": "8",
+      "expected": "8",
+      "verdict": "对",
+      "title": "三个三角形同一位置上的数加起来相等"
+    },
+    {
+      "no": 5,
+      "id": "y2wq-25",
+      "vars": {
+        "m": 4,
+        "ans": 35,
+        "o1": 34,
+        "o2": 36,
+        "o3": 31,
+        "o4": 39
+      },
+      "stemText": "How many triangles are there in the figure below?",
+      "given": "31",
+      "expected": "35",
+      "verdict": "错",
+      "title": "图里一共有多少个三角形",
+      "coach": {
+        "topic": "图形计数 · 组合",
+        "title": "别凭眼睛硬数，先数直线再扣共点",
+        "tips": [
+          "这题图形被切得比较碎，硬数容易漏。先让孩子把图里的直线一根根数出来：三角形 3 条边 + 从左下顶点连到右边的 <b>4</b> 条 + 从左边连到右下顶点的 1 条 = <b>8 条</b>。",
+          "任取 3 条线就能围成三角形，先算 C(8,3)＝<b>56</b>。但过左下顶点的 6 条线共点，任取 3 条围不成，要扣 C(6,3)＝<b>20</b>；右下顶点 3 条线共点再扣 <b>1</b>。56−20−1＝<b>35</b>。",
+          "孩子答 31，正好少 4 个 —— 通常是漏数了某条线或少数了一组小三角形。让他按「先数线、再分组扣」的固定流程重做，比逐个指认可靠得多。"
+        ]
+      }
+    },
+    {
+      "no": 6,
+      "id": "y2wq-01",
+      "vars": {
+        "T": 156,
+        "a": 53,
+        "b": 18
+      },
+      "stemText": "Mark had 156 marbles. He gave 53 marbles to George and 18 marbles to Nick. How m",
+      "given": "85",
+      "expected": "85",
+      "verdict": "对",
+      "title": "156 颗弹珠送出去两次，还剩多少"
+    },
+    {
+      "no": 7,
+      "id": "y2wq-28",
+      "vars": {
+        "N": 12,
+        "d": 3,
+        "ans": 33,
+        "o1": 36,
+        "o2": 39,
+        "o3": 30,
+        "o4": 27
+      },
+      "stemText": "12 pots of flowers were placed evenly along the school corridor starting at the ",
+      "given": "33 m",
+      "expected": "33 m",
+      "verdict": "对",
+      "title": "12 盆花等距离摆放，求走廊长度"
+    },
+    {
+      "no": 8,
+      "id": "y2wq-15",
+      "vars": {
+        "f": 2,
+        "day": 6,
+        "item": "gold coins",
+        "G": 42
+      },
+      "stemText": "Pirate Pete had 42 gold coins in his treasure chest. One day he took out 2 gold ",
+      "given": "6",
+      "expected": "6",
+      "verdict": "对",
+      "title": "每天多取 2 枚金币，第几天取空宝箱"
+    },
+    {
+      "no": 9,
+      "id": "y2wq-05",
+      "vars": {
+        "x": 27,
+        "y": 23,
+        "J": 119
+      },
+      "stemText": "Barry is 27 cm taller than Jeff. Pete is 23 cm shorter than Barry. If Jeff is 11",
+      "given": "123",
+      "expected": "123",
+      "verdict": "对",
+      "title": "比高比矮求第三人身高"
+    },
+    {
+      "no": 10,
+      "id": "y2wq-22",
+      "vars": {
+        "b": 2,
+        "s": 6,
+        "ans": 26,
+        "o1": 20,
+        "o2": 25,
+        "o3": 27,
+        "o4": 32
+      },
+      "stemText": "Find the missing number in the number puzzle below.",
+      "given": "26",
+      "expected": "26",
+      "verdict": "对",
+      "title": "3×3 方阵里每行每列都多同一个数"
+    },
+    {
+      "no": 11,
+      "id": "y2wq-26",
+      "vars": {
+        "k": 4,
+        "c1": 6,
+        "c2": 7,
+        "c3": 5,
+        "c4": 4,
+        "ans": 13,
+        "o1": 12,
+        "o2": 11,
+        "o3": 14,
+        "o4": 10
+      },
+      "stemText": "There are 6 green, 7 white, 5 red and 4 orange balls in a bag. Shawn is blind-fo",
+      "given": "13",
+      "expected": "13",
+      "verdict": "对",
+      "title": "闭眼摸球，保证有 4 个同色至少摸几个"
+    },
+    {
+      "no": 12,
+      "id": "y2wq-12",
+      "vars": {
+        "m": 260
+      },
+      "stemText": "Look at the scale. What is the mass of the brick?",
+      "given": "60",
+      "expected": "260",
+      "verdict": "错",
+      "title": "看台秤表盘读砖块质量",
+      "coach": {
+        "topic": "质量 · 看表盘读数",
+        "title": "先找过了哪个大刻度，再数小格",
+        "tips": [
+          "表盘最大 300 克，标着 0、100、200、300 这些大刻度，每一小格是 <b>10 克</b>。读数要两步走：先看指针<b>过了哪个大刻度</b>，再看过了几小格。",
+          "这题指针已经过了 <b>200</b> 克，再往右数 <b>6</b> 小格（+60 克），所以是 200＋60＝<b>260 克</b>。",
+          "孩子答 60，正好是漏掉了前面的 200，只读了小格对应的 60。让他先只报「过了 200」，再补小格数；读表盘和读尺子一样，别只看零头。"
+        ]
+      }
+    }
+  ]
+}

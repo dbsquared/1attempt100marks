@@ -79,6 +79,19 @@
       "report": "paper-43bgr-20261216.html",
       "wrongReport": "wrong-report-43bgr-20261216.html",
       "source": "[1a1m-sync] 43bgr 试卷"
+    },
+    {
+      "id": "20261223-1",
+      "date": "2026-12-23",
+      "time": "15:53",
+      "paper": "Y2 数学英文卷",
+      "total": 12,
+      "correct": 9,
+      "rawCorrect": 9,
+      "note": "同步码带完整逐题作答 h，12 题全部按原题数值还原；9 对 3 错（y2wq-07 两根杆子答 146 正确 46、y2wq-25 数三角形答 31 正确 35、y2wq-12 看秤读数答 60 正确 260）。无人工裁定。邮件带轮次ID P1798000488277。",
+      "report": "paper-43bgr-20261223.html",
+      "wrongReport": "wrong-report-43bgr-20261223.html",
+      "source": "[1a1m-sync] 43bgr 试卷"
     }
   ]
 }
